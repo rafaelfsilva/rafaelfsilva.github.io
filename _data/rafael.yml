@@ -800,11 +800,15 @@ awards:
   - title: "DOE Secretary’s Honor Award"
     year: 2026
     paper: Member of the Genesis Mission team
-  
+ 
   - title: Best Student Paper Award
     event: 22nd IEEE Conference on eScience
     year: 2026
     paper: "Workflow Cards: Structured Summaries of Workflow Executions Using Provenance Data"
+
+  - title: "FGCS Fall 2026 Editor's Choice Papers"
+    year: 2026
+    paper: "A terminology for scientific workflow systems"
 
   - title: "CCSD Director's Award for the AmSC team​"
     year: 2025
@@ -838,7 +842,7 @@ awards:
     year: 2021
     paper: "End-to-End Online Performance Data Capture and Analysis for Scientific Workflows"
 
-  - title: FGCS Fall 2024 Editor's Choice Papers
+  - title: "FGCS Fall 2024 Editor's Choice Papers"
     year: 2024
     paper: "Integrating Quantum Computing Resources into Scientific HPC Ecosystems"
 
