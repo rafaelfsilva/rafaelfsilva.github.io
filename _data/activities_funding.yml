@@ -1,5 +1,13 @@
+# Funding agency review activities: the single source for the website
+# (_includes/activities.html) and the CV (scripts/generate_cv_pdf.py).
+# Add a new year under `entries` only; the CV computes its period from the years.
+#   office: optional, shown on the CV
+#   role:   one-line summary of the reviewing role, shown on the CV
+
 - agency: U.S. National Science Foundation
   acronym: NSF
+  office: Office of Advanced Cyberinfrastructure (CISE/OAC)
+  role: In-person and Virtual Review Panels Reviewer
   link: https://nsf.gov
   entries:
     - year: 2026
@@ -25,6 +33,8 @@
 
 - agency: U.S. Department of Energy
   acronym: DOE
+  office: Advanced Scientific Computing Research (ASCR)
+  role: Mail In Reviews
   link: https://www.energy.gov/
   entries:
     - year: 2025
@@ -38,6 +48,7 @@
 
 - agency: Austrian Science Fund
   acronym: FWF
+  role: Ad-hoc Reviewer
   link: https://www.fwf.ac.at/en/
   entries:
     - year: 2027
@@ -48,9 +59,10 @@
       description: Ad-hoc Reviewer
     - year: 2024
       description: Ad-hoc Reviewer
-  
+
 - agency: U.S. Army Research Office
   acronym: ARO
+  role: Ad-hoc Reviewer
   link: https://www.arl.army.mil/who-we-are/aro/
   entries:
     - year: 2020
@@ -58,6 +70,7 @@
 
 - agency: Netherlands Organisation for Scientific Research
   acronym: NWO
+  role: Ad-hoc Reviewer
   link: https://www.nwo.nl/en
   entries:
     - year: 2019

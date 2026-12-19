@@ -441,29 +441,6 @@ publications:
 # ==============================================================================
 professional_activities:
 
-  funding_reviewer:
-    - agency: U.S. National Science Foundation (NSF)
-      office: Office of Advanced Cyberinfrastructure (CISE/OAC)
-      role: In-person and Virtual Review Panels Reviewer
-      period: 2017-2026
-
-    - agency: U.S. Department of Energy (DoE)
-      office: Advanced Scientific Computing Research (ASCR)
-      role: Mail In Reviews
-      period: 2021-2025
-
-    - agency: Austrian Science Fund (FWF)
-      role: Ad-hoc Reviewer
-      period: 2024-2027
-
-    - agency: U.S. Army Research Office (ARO)
-      role: Ad-hoc Reviewer
-      period: 2020
-
-    - agency: Netherlands Organisation for Scientific Research (NWO)
-      role: Ad-hoc reviewer
-      period: 2019
-
   steering_committees:
     - organization: IEEE Technical Community on High Performance Computing (TCHPC)
       role: Vice-Chair

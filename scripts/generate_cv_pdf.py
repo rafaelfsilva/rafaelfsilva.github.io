@@ -138,6 +138,30 @@ def bof_sessions(activities):
     return sorted(sessions, key=lambda s: str(s.get('date', '')), reverse=True)
 
 
+def funding_reviews(activities):
+    """CV rows for funding agency reviews, from _data/activities_funding.yml.
+
+    Each row has `agency` ("Name (ACRONYM)"), `office`, `role` and `period`;
+    the period spans the earliest to the latest year listed under `entries`.
+    """
+    rows = []
+    for item in activities.get('funding') or []:
+        years = sorted(int(e['year']) for e in item.get('entries') or [] if e.get('year'))
+        if not years:
+            continue
+        period = str(years[0]) if years[0] == years[-1] else f"{years[0]}-{years[-1]}"
+        agency = item.get('agency', '')
+        if item.get('acronym'):
+            agency += f" ({item['acronym']})"
+        rows.append({
+            'agency': agency,
+            'office': item.get('office', ''),
+            'role': item.get('role') or 'Reviewer',
+            'period': period,
+        })
+    return rows
+
+
 def bof_detail(session):
     """One-line CV summary of a BoF: role, venue, location, co-organizers."""
     venue = ' '.join(str(p) for p in (session.get('series'), session.get('year')) if p)
@@ -990,7 +1014,7 @@ class CVGenerator:
                 self.story.append(Spacer(1, self.SPACE_DETAIL))
             self.story.append(Spacer(1, self.SPACE_SUBSECTION))
 
-        funding_rev = activities.get('funding_reviewer', [])
+        funding_rev = funding_reviews(self.activities)
         if funding_rev:
             self.story.append(Paragraph('Funding Review Panels', self.styles['CategoryHeading']))
             self.story.append(Spacer(1, 0.03 * inch))
@@ -1684,7 +1708,7 @@ class CVDocxGenerator:
         )
         write_category(
             'Funding Review Panels',
-            activities.get('funding_reviewer', []),
+            funding_reviews(self.activities),
             lambda i: f"{i.get('role', '')}, {i.get('agency', '')} ({i.get('period', '')})",
         )
 
