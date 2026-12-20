@@ -1,31 +1,36 @@
-<section class="page-section publications-page" data-id="publications">
+{%- capture n_journal -%}{% bibliography_count -f references --query @article %}{%- endcapture -%}
+{%- capture n_conf -%}{% bibliography_count -f references --query @inproceedings %}{%- endcapture -%}
+{%- capture page_header_aside -%}
+<dl class="mini-stats">
+  <div><dt>Publications</dt><dd>{% bibliography_count -f references %}</dd></div>
+  <div><dt>Citations</dt><dd>{% include num.html n=site.data.scholar_metrics.citations %}</dd></div>
+  <div><dt>h-index</dt><dd>{{ site.data.scholar_metrics.h_index }}</dd></div>
+</dl>
+<a class="text-link" href="{{ site.data.rafael.social_media.google_scholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar profile</a>
+{%- endcapture -%}
+{% include page_header.html eyebrow="Research output" title="Publications" lede="Peer-reviewed journal articles, conference papers, book chapters and reports on workflows, HPC and AI systems, data systems, and autonomous science." %}
 
-    <div class="section-inner publications-shell">
-        <div class="publications-hero">
-            <div class="publications-head">
-                <h2 class="section-title">Publications</h2>
-                <p class="section-lede">
-                    Peer-reviewed articles, conference papers, and reports across workflows,
-                    data systems, and autonomous science.
-                </p>
-            </div>
-            <div class="publications-metrics">
-                <div class="publications-metric">
-                    <div class="metric-label">Total publications</div>
-                    <div class="metric-value">{% bibliography_count -f references %}</div>
-                </div>
-                <a class="publications-link" href="{{site.data.rafael.social_media.google_scholar}}" target="_blank">
-                    Google Scholar
-                </a>
-            </div>
-        </div>
-
-        <div class="publications-content">
-            <article class="publication-list">
-                {% bibliography %}
-            </article>
-        </div>
-        
-        {% include footer.html %}
+<div class="container">
+  <div class="pub-toolbar" data-pub-toolbar>
+    <label class="search">
+      {% include icon.html name="search" px="18" %}
+      <span class="sr-only">Search publications</span>
+      <input type="search" placeholder="Search by title, author, venue or year" autocomplete="off" data-pub-search>
+    </label>
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="journal" aria-pressed="false">Journals <span>{{ n_journal | strip }}</span></button>
+      <button class="filter" type="button" data-filter="conference" aria-pressed="false">Conferences <span>{{ n_conf | strip }}</span></button>
+      <button class="filter" type="button" data-filter="book" aria-pressed="false">Books &amp; chapters</button>
+      <button class="filter" type="button" data-filter="report" aria-pressed="false">Reports</button>
     </div>
-</section>
+    <p class="pub-count" aria-live="polite" data-pub-count></p>
+  </div>
+
+  <nav class="year-jump" aria-label="Jump to year" data-year-jump></nav>
+
+  <div class="pub-list pub-list-full" data-pub-list>
+    {% bibliography %}
+  </div>
+  <p class="empty-state" data-pub-empty hidden>No publications match your search.</p>
+</div>

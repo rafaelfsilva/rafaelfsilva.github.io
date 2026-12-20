@@ -1,174 +1,73 @@
-{% include funding_totals.html %}
+{%- include funding_totals.html -%}
+{%- assign agencies = "doe|U.S. Department of Energy|DOE|Major federally funded initiatives and collaborative programs.;nsf|U.S. National Science Foundation|NSF|Competitive awards supporting foundational research.;darpa|Defense Advanced Research Projects Agency|DARPA|High-impact, mission-driven research programs.;international|International funding, collaborations and others|Intl.|Global partnerships and cross-institutional initiatives." | split: ";" -%}
 
-<section class="page-section funding-page" data-id="funding">
+{%- capture page_header_aside -%}
+<dl class="mini-stats">
+  <div><dt>Total funding</dt><dd>${{ funding_total_millions }}M</dd></div>
+  <div><dt>Awards</dt><dd>{{ funding_count }}</dd></div>
+</dl>
+{%- endcapture -%}
+{% include page_header.html eyebrow="Funding" title="Funding awards" lede="A portfolio of competitively funded programs across U.S. agencies and international collaborations, as principal investigator, co-PI or senior personnel." %}
 
-    <div class="section-inner funding-shell">
-
-        <div class="funding-hero">
-            <div class="funding-head">
-                <h2 class="section-title">Funding Awards</h2>
-                <p class="section-lede">
-                    A portfolio of competitively funded programs across U.S. agencies and
-                    international collaborations.
-                </p>
-            </div>
-            <div class="funding-metrics">
-                <div class="funding-metric">
-                    <div class="metric-label">Total awards</div>
-                    <div class="metric-value">{{ funding_count }}</div>
-                </div>
-                <div class="funding-metric">
-                    <div class="metric-label">Gross funding</div>
-                    <div class="metric-value">${{ funding_total_millions }}M</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="funding-grid">
-            <section class="funding-section">
-                <div class="funding-header">
-                    <div>
-                        <h3>U.S. Department of Energy (DOE)</h3>
-                        <p class="funding-kicker">Major federally funded initiatives and collaborative programs.</p>
-                    </div>
-                    <span class="funding-count">{{ site.data.rafael.funding.doe | size }} awards</span>
-                </div>
-                <div class="funding-list">
-                    {% for n in site.data.rafael.funding.doe %}
-                    <div class="funding-item">
-                        <div class="funding-period">{{ n.period }}</div>
-                        <div class="funding-body">
-                            {% if n.link %}
-                            <a class="funding-title" href="{{ n.link }}" target="_blank">{{ n.title }}</a>
-                            {% else %}
-                            <div class="funding-title">{{ n.title }}</div>
-                            {% endif %}
-                            <div class="funding-meta">
-                                <span class="funding-amount">{{ n.amount }}</span>
-                                {% if n.role %}<span>— {{ n.role }}</span>{% endif %}
-                            </div>
-                            <div class="funding-meta">
-                                {{ n.program }}{% if n.award %} &ndash; Award #{{ n.award }}{% endif %}
-                            </div>
-                            {% if n.awards %}
-                            <div class="funding-awards">
-                                {% for d in n.awards %}
-                                <span>#{{ d.id }}</span>
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="funding-section">
-                <div class="funding-header">
-                    <div>
-                        <h3>U.S. National Science Foundation (NSF)</h3>
-                        <p class="funding-kicker">Competitive awards supporting foundational research.</p>
-                    </div>
-                    <span class="funding-count">{{ site.data.rafael.funding.nsf | size }} awards</span>
-                </div>
-                <div class="funding-list">
-                    {% for n in site.data.rafael.funding.nsf %}
-                    <div class="funding-item">
-                        <div class="funding-period">{{ n.period }}</div>
-                        <div class="funding-body">
-                            {% if n.link %}
-                            <a class="funding-title" href="{{ n.link }}" target="_blank">{{ n.title }}</a>
-                            {% else %}
-                            <div class="funding-title">{{ n.title }}</div>
-                            {% endif %}
-                            <div class="funding-meta">
-                                <span class="funding-amount">{{ n.amount }}</span>
-                                <span>— {{ n.program }}</span>
-                            </div>
-                            {% if n.awards %}
-                            <div class="funding-awards">
-                                {% for d in n.awards %}
-                                <span>#{{ d.id }}</span>
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="funding-section">
-                <div class="funding-header">
-                    <div>
-                        <h3>U.S. Defense Advanced Research Projects Agency (DARPA)</h3>
-                        <p class="funding-kicker">High-impact, mission-driven research programs.</p>
-                    </div>
-                    <span class="funding-count">{{ site.data.rafael.funding.darpa | size }} awards</span>
-                </div>
-                <div class="funding-list">
-                    {% for n in site.data.rafael.funding.darpa %}
-                    <div class="funding-item">
-                        <div class="funding-period">{{ n.period }}</div>
-                        <div class="funding-body">
-                            {% if n.link %}
-                            <a class="funding-title" href="{{ n.link }}" target="_blank">{{ n.title }}</a>
-                            {% else %}
-                            <div class="funding-title">{{ n.title }}</div>
-                            {% endif %}
-                            <div class="funding-meta">
-                                <span class="funding-amount">{{ n.amount }}</span>
-                                <span>— {{ n.program }}</span>
-                            </div>
-                            {% if n.awards %}
-                            <div class="funding-awards">
-                                {% for d in n.awards %}
-                                <span>#{{ d.id }}</span>
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="funding-section">
-                <div class="funding-header">
-                    <div>
-                        <h3>International Funding / Collaborations / Others</h3>
-                        <p class="funding-kicker">Global partnerships and cross-institutional initiatives.</p>
-                    </div>
-                    <span class="funding-count">{{ site.data.rafael.funding.international | size }} awards</span>
-                </div>
-                <div class="funding-list">
-                    {% for n in site.data.rafael.funding.international %}
-                    <div class="funding-item">
-                        <div class="funding-period">{{ n.period }}</div>
-                        <div class="funding-body">
-                            {% if n.link %}
-                            <a class="funding-title" href="{{ n.link }}" target="_blank">{{ n.title }}</a>
-                            {% else %}
-                            <div class="funding-title">{{ n.title }}</div>
-                            {% endif %}
-                            <div class="funding-meta">
-                                <span class="funding-amount">{{ n.amount }}</span>
-                                <span>— {{ n.program }}</span>
-                            </div>
-                            {% if n.awards %}
-                            <div class="funding-awards">
-                                {% for d in n.awards %}
-                                <span>#{{ d.id }}</span>
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-        </div>
-        
-        {% include footer.html %}
+<div class="container">
+  {%- comment -%} Share of total funding per agency {%- endcomment -%}
+  <div class="card breakdown">
+    <h2 class="block-title">Portfolio by agency</h2>
+    <div class="breakdown-bar" role="img" aria-label="Share of total funding by agency">
+      {%- for a in agencies -%}
+      {%- assign f = a | split: "|" -%}{%- assign key = f[0] -%}
+      {%- assign agency_total = 0 -%}
+      {%- for rg in site.data.rafael.funding[key] -%}
+      {%- assign amt = rg.amount | replace: "$", "" | replace: ",", "" | replace: "€", "" | replace: " ", "" -%}
+      {%- assign agency_total = agency_total | plus: amt -%}
+      {%- endfor -%}
+      {%- assign share = agency_total | times: 100.0 | divided_by: funding_total -%}
+      {%- if share > 0 -%}<span class="seg seg-{{ forloop.index }}" style="width: {{ share | round: 2 }}%"></span>{%- endif -%}
+      {%- endfor -%}
     </div>
-</section>
+    <ul class="breakdown-legend">
+      {%- for a in agencies -%}
+      {%- assign f = a | split: "|" -%}{%- assign key = f[0] -%}
+      {%- assign agency_total = 0 -%}
+      {%- for rg in site.data.rafael.funding[key] -%}
+      {%- assign amt = rg.amount | replace: "$", "" | replace: ",", "" | replace: "€", "" | replace: " ", "" -%}
+      {%- assign agency_total = agency_total | plus: amt -%}
+      {%- endfor -%}
+      {%- if agency_total >= 1000000 -%}{%- capture m -%}{{ agency_total | times: 0.000001 | round: 1 }}M{%- endcapture -%}{%- else -%}{%- capture m -%}{{ agency_total | divided_by: 1000 }}K{%- endcapture -%}{%- endif -%}
+      <li><span class="swatch seg-{{ forloop.index }}"></span><a href="#funding-{{ f[0] }}">{{ f[2] }}</a><strong>${{ m }}</strong>{%- assign n_awards = site.data.rafael.funding[key] | size -%}<span class="legend-n">{{ n_awards }} award{% if n_awards != 1 %}s{% endif %}</span></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {% for a in agencies %}
+  {% assign f = a | split: "|" %}{% assign key = f[0] %}
+  {% assign list = site.data.rafael.funding[key] %}
+  {% if list.size > 0 %}
+  <section class="block" id="funding-{{ f[0] }}">
+    <div class="block-head block-head-row">
+      <div>
+        <h2 class="block-title">{{ f[1] }}{% if f[0] != "international" %} ({{ f[2] }}){% endif %}</h2>
+        <p class="block-lede">{{ f[3] }}</p>
+      </div>
+      <span class="badge">{{ list.size }} award{% if list.size != 1 %}s{% endif %}</span>
+    </div>
+    <ul class="entries">
+      {% for n in list %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.period }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if n.link %}<a href="{{ n.link }}" target="_blank" rel="noopener">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</div>
+          <div class="entry-sub funding-line">
+            <span class="amount">{{ n.amount }}</span>
+            {% if n.role %}<span class="role-chip{% if n.role contains 'Principal' and n.role contains 'Co-' %} is-copi{% elsif n.role contains 'Principal' %} is-pi{% endif %}">{{ n.role }}</span>{% endif %}
+          </div>
+          <div class="entry-sub">{{ n.program }}{% if n.award %} · Award #{{ n.award }}{% endif %}</div>
+          {% if n.awards %}<div class="year-pills">{% for d in n.awards %}<span class="year-pill">#{{ d.id }}</span>{% endfor %}</div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>

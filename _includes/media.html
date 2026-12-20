@@ -1,39 +1,22 @@
-<section class="page-section media-page" data-id="media">
+{%- capture page_header_aside -%}
+<dl class="mini-stats">
+  <div><dt>Stories</dt><dd>{{ site.data.rafael.media | size }}</dd></div>
+</dl>
+{%- endcapture -%}
+{% include page_header.html eyebrow="Press" title="Media" lede="Press coverage, interviews and feature stories on workflows, autonomous science and large-scale AI systems." %}
 
-    <div class="section-inner media-shell">
-
-        <div class="media-hero">
-            <div class="media-head">
-                <h2 class="section-title">Media</h2>
-                <p class="section-lede">
-                    A curated selection of press coverage, interviews, and feature stories
-                    on workflows, autonomous science, and large-scale AI systems.
-                </p>
-            </div>
-            <!-- <div class="media-highlight">
-                <div class="media-highlight-label">Coverage highlights</div>
-                <div class="media-highlight-value">{{ site.data.media | size }}</div>
-                <span class="media-highlight-note">Featured stories</span>
-            </div> -->
-        </div>
-
-        <div class="media-grid">
-            {% for n in site.data.rafael.media %}
-            <a class="media-card" href="{{ n.link }}" target="_blank">
-                <div class="media-thumb">
-                    <img src="{{ n.image }}" alt="{{ n.title }}">
-                </div>
-                <div class="media-body">
-                    <div class="media-meta">
-                        <span class="media-venue">{{ n.venue }}</span>
-                        <span class="media-date">{{ n.date }}</span>
-                    </div>
-                    <h4 class="media-title">{{ n.title }}</h4>
-                </div>
-            </a>
-            {% endfor %}
-        </div>
-
-        {% include footer.html %}
-    </div>
-</section>
+<div class="container">
+  <div class="media-grid">
+    {% for n in site.data.rafael.media %}
+    <a class="media-card card card-link" href="{{ n.link }}" target="_blank" rel="noopener">
+      <div class="media-thumb" data-venue="{{ n.venue }}">
+        {% if n.image %}<img{% if n.image_fit %} class="fit-{{ n.image_fit }}"{% endif %} src="{{ n.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
+      </div>
+      <div class="media-body">
+        <div class="media-meta"><span class="badge">{{ n.venue }}</span><span>{{ n.date }}</span></div>
+        <h2 class="media-title">{{ n.title }}</h2>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>

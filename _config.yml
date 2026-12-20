@@ -1,5 +1,17 @@
-title: Rafael Ferreira da Silva, Ph.D. - Distinguished Research Scientist
-description: 'Distinguished Research Scientist at the Oak Ridge National Laboratory. Distinguished Research Scientist and Section Head (Interim) for Data and AI Systems research in the Computer Science and Mathematics division at Oak Ridge National Laboratory (ORNL), leading research and development in AI, data and agentic workflows, and advanced computing systems.'
+title: Rafael Ferreira da Silva
+tagline: Distinguished Research Scientist and Section Head, Oak Ridge National Laboratory
+description: 'Rafael Ferreira da Silva is a Distinguished Research Scientist and Section Head for Data and AI Systems at Oak Ridge National Laboratory (ORNL), leading research and development in AI, data and agentic workflows, autonomous science, and advanced computing systems.'
+lang: en_US
+author:
+  name: Rafael Ferreira da Silva
+  url: https://rafaelsilva.com
+social:
+  name: Rafael Ferreira da Silva
+  links:
+    - https://www.linkedin.com/in/rafaelfsilva
+    - https://scholar.google.com/citations?user=N63oC44AAAAJ
+    - http://orcid.org/0000-0002-1720-0928
+    - https://github.com/rafaelfsilva
 url: https://rafaelsilva.com
 
 markdown: kramdown
@@ -24,6 +36,16 @@ exclude:
   - .idea
   - .jekyll-cache
   - scripts
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - bin
+  - lib
+  - include
+  - path
+  - pyvenv.cfg
+  - rafael-resume-2025.docx
+  - vendor
 
 plugins:
   - jekyll-sitemap    # Adds sitemap to the website at /sitemap.xml
@@ -35,3 +57,10 @@ plugins:
 whitelist:
   - jekyll-redirect-from
   - jekyll-scholar
+
+# Default social preview image (pages and posts with their own `image:` override it)
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/rafael-portrait.jpg

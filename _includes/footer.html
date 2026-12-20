@@ -1,6 +1,26 @@
-<br /><br />
-<div class="col-sm-12 subpage-block footer-block">
-    <ul class="info-list">
-        <li><span class="title">&copy;{{ site.time | date: '%Y' }}</span><span class="value">Rafael Ferreira da Silva, Ph.D. | Section Head | Distinguished Research Scientist</span></li>
-    </ul>
-</div>
+{%- assign sm = site.data.rafael.social_media -%}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-id">
+      <div class="footer-name">{{ site.data.rafael.personal.name }}, {{ site.data.rafael.personal.title }}</div>
+      <div class="footer-role">{{ site.data.rafael.personal.titles_full | map: "title" | join: " · " }} · {{ site.data.rafael.personal.office.institution }}</div>
+      <a class="footer-mail" href="mailto:{{ site.data.rafael.personal.contact.email }}">{{ site.data.rafael.personal.contact.email }}</a>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/publications/">Publications</a>
+      <a href="/invited-talks/">Invited talks</a>
+      <a href="/activities/">Service</a>
+      <a href="/funding/">Funding</a>
+      <a href="/media/">Media</a>
+      <a href="/students/alumni/">Mentoring</a>
+      <a href="/files/cv/RafaelFerreiraDaSilva-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a href="/files/cv/RafaelFerreiraDaSilva-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    </nav>
+    {% include social.html %}
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.data.rafael.personal.name }}</span>
+    <span>Last updated {{ site.time | date: '%B %Y' }}</span>
+  </div>
+</footer>

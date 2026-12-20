@@ -1,96 +1,80 @@
 ---
 layout: default
-title: Students
+title: Mentoring
+description: Students, interns and thesis committees mentored by Rafael Ferreira da Silva.
 permalink: /students/alumni/
 ---
+{%- assign st = site.data.rafael.students -%}
+{% include page_header.html eyebrow="Mentoring" title="Students & mentoring" lede="Current and past Ph.D. students, student workers, interns and thesis committees." %}
 
-<div class="article-page">
-    <article class="has-image main-article">
-        <header class="article-header">
-            <div class="article-image">
-                <img src="/assets/images/view-palos-verdes.jpg"
-                    srcset="/assets/images/view-palos-verdes.jpg 800w, /assets/images/view-palos-verdes.jpg 1600w"
-                    width="800" height="600" loading="lazy" alt="Sunset at Palos Verdes, CA">
-                <figcaption>Sunset at Palos Verdes, CA</figcaption>
-            </div>
-            <div class="article-details">
-                <h2 class="article-title">{{ page.title }}</h2>
-                <h3 class="article-subtitle">Current and past students (Ph.D., M.S., B.S.)</h3>
-                <br />
-            </div>
-        </header>
+<div class="container">
+  {% if st.phd %}
+  <section class="block">
+    <div class="block-head"><h2 class="block-title">Ph.D. students</h2></div>
+    <ul class="entries">
+      {% for c in st.phd %}
+      <li class="entry">
+        <span class="entry-tag">{{ c.period | replace: "-", "–" }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if c.linkedin %}<a href="{{ c.linkedin }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</div>
+          <div class="entry-sub">{{ c.degree }}</div>
+          {% if c.description %}<p class="entry-text">{{ c.description }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
-        <!-- PHD -->
-        <section class="article-content">
-            <h2>PhD Students</h2>
-            <div class="row" style="margin-top: 2rem">
-                {% for n in site.data.rafael.students %}
-                {% for c in n.phd %}
-                <div class="col-sm-12 col-md-12">
-                    <div style="float: left; margin-right: 0.5em">
-                        <img src="/assets/images/alumni/{{ c.photo }}" width="60px" style="border-radius: 0.5em" />
-                    </div>
-                    <a href="{{ c.linkedin }}" target="_blank">
-                        <i class="fab {{site.data.main.social.linkedin.icon}}"></i>&nbsp;&nbsp;<strong>{{ c.name
-                            }}</strong>
-                    </a>
-                    <p style="font-size: 1.3rem; line-height: 1.3em">
-                        {{ c.period }}, {{ c.degree }}<br />
-                        <span style="color: #999">{{ c.description }}</span>
-                    </p>
-                </div>
-                {% endfor %}
-                {% endfor %}
-            </div>
-        </section>
+  {% if st.worker %}
+  <section class="block">
+    <div class="block-head"><h2 class="block-title">Student workers &amp; interns</h2></div>
+    <ul class="entries entries-compact">
+      {% for c in st.worker %}
+      <li class="entry">
+        <span class="entry-tag">{{ c.period | replace: "-", "–" }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if c.linkedin %}<a href="{{ c.linkedin }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</div>
+          <div class="entry-sub">{{ c.degree }}</div>
+          {% if c.description %}<p class="entry-text">{{ c.description }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
-        <!-- INTERN -->
-        <section class="article-content">
-            <h2>Student Worker / Intern</h2>
-            <div class="row" style="margin-top: 2rem">
-                {% for n in site.data.rafael.students %}
-                {% for c in n.worker %}
-                <div class="col-sm-6 col-md-6" style="margin-bottom: 2rem">
-                    <div style="float: left; margin-right: 1rem">
-                        <img src="/assets/images/alumni/{{ c.photo }}" width="40px" style="border-radius: 0.5em" />
-                    </div>
-                    <p style="font-size: 1.4rem; line-height: 1.3rem">
-                        <a href="{{ c.linkedin }}" target="_blank">
-                            <i class="fab {{site.data.main.social.linkedin.icon}}"></i>&nbsp;&nbsp;<strong>{{ c.name
-                                }}</strong>
-                        </a>
-                    </p>
-                    <p style="font-size: 1.3rem; line-height: 1.5rem">
-                        {{ c.period }}, {{ c.degree }}<br />
-                        <span style="color: #999">{{ c.description }}</span>
-                    </p>
-                </div>
-                {% endfor %}
-                {% endfor %}
-            </div>
-        </section>
+  {% if st.dr %}
+  <section class="block">
+    <div class="block-head"><h2 class="block-title">Directed research</h2></div>
+    <ul class="entries entries-compact">
+      {% for c in st.dr %}
+      <li class="entry">
+        <span class="entry-tag">{{ c.period }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if c.linkedin %}<a href="{{ c.linkedin }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</div>
+          <div class="entry-sub">{{ c.degree }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
-        <!-- DIRECTED RESEARCH -->
-        <section class="article-content">
-            <h2>Directed Research</h2>
-            <div class="row" style="margin-top: 2rem">
-                {% for n in site.data.rafael.students %}
-                {% for c in n.dr %}
-                <div class="col-sm-6 col-md-6" style="margin-bottom: 0.5em">
-                    <p style="font-size: 1.4rem; line-height: 1.3rem">
-                        <a href="{{ c.linkedin }}" target="_blank">
-                            <i class="fab {{site.data.main.social.linkedin.icon}}"></i>&nbsp;&nbsp;<strong>{{ c.name
-                                }}</strong>
-                        </a>
-                    </p>
-                    <p style="font-size: 1.3rem; line-height: 1.5rem; color: #999">
-                        {{ c.period }}, {{ c.degree }}
-                    </p>
-                </div>
-                {% endfor %}
-                {% endfor %}
-            </div>
-        </section>
-
-    </article>
+  {% if st.thesis_committee %}
+  <section class="block">
+    <div class="block-head"><h2 class="block-title">Thesis committees</h2></div>
+    <ul class="entries entries-compact">
+      {% for c in st.thesis_committee %}
+      <li class="entry">
+        <span class="entry-tag">{{ c.year }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{{ c.name }}</div>
+          <div class="entry-sub">{{ c.degree }} · {{ c.institution }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </div>

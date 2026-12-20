@@ -1,9 +1,19 @@
 ---
 layout: default
-title: '404 Error'
+title: Page not found
 permalink: 404.html
+sitemap: false
 ---
 
-<p style="color: #999">
-Sorry... We could not find what you are looking for.
-</p>
+<section class="section not-found">
+  <div class="container">
+    <p class="eyebrow">404</p>
+    <h1 class="page-title">This page could not be found</h1>
+    <p class="page-lede">The link may be outdated. These are good places to start:</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Home {% include icon.html name="arrow-right" px="16" %}</a>
+      <a class="btn btn-ghost" href="/publications/">Publications</a>
+      <a class="btn btn-ghost" href="/files/cv/RafaelFerreiraDaSilva-cv.pdf">CV (PDF)</a>
+    </div>
+  </div>
+</section>

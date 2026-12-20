@@ -1,30 +1,31 @@
 ---
 ---
-
-<div class="pub-card">
-  <div class="pub-actions">
-    {% if entry.doi %}
-    <a class="pub-action" href="http://dx.doi.org/{{ entry.doi }}" target="_blank" aria-label="Open DOI">
-      <i class="ai ai-doi"></i>
-      <span>DOI</span>
-    </a>
-    {% endif %}
-    <a class="pub-action" href="/files/publications/{{ entry.key }}.pdf" target="_blank" aria-label="Open PDF">
-      <i class="fa fa-file-text"></i>
-      <span>PDF</span>
-    </a>
-    <a class="pub-action pub-toggle" data-toggle="collapse" href="#bib-{{ entry.key }}" role="button"
-       aria-expanded="false" aria-controls="bib-{{ entry.key }}">
-      <i class="fa fa-code"></i>
-      <span>BibTeX</span>
-    </a>
+{%- case entry.type -%}
+{%- when "article" -%}{%- assign t = "journal" -%}{%- assign tl = "Journal" -%}
+{%- when "inproceedings" -%}{%- assign t = "conference" -%}{%- assign tl = "Conference" -%}
+{%- when "incollection" or "book" or "inbook" -%}{%- assign t = "book" -%}{%- assign tl = "Book / chapter" -%}
+{%- when "techreport" -%}{%- assign t = "report" -%}{%- assign tl = "Report" -%}
+{%- when "phdthesis" -%}{%- assign t = "thesis" -%}{%- assign tl = "Thesis" -%}
+{%- else -%}{%- assign t = "other" -%}{%- assign tl = "Other" -%}
+{%- endcase -%}
+{%- assign pdf_path = "/files/publications/" | append: entry.key | append: ".pdf" -%}
+{%- assign has_pdf = site.static_files | where: "path", pdf_path | size -%}
+{%- if entry.doi contains "doi.org" -%}{%- assign doi_url = entry.doi -%}{%- else -%}{%- assign doi_url = "https://doi.org/" | append: entry.doi -%}{%- endif -%}
+<article class="pub" data-type="{{ t }}" data-year="{{ entry.year }}">
+  <div class="pub-meta">
+    <span class="badge badge-{{ t }}">{{ tl }}</span>
+    <span class="pub-year">{{ entry.year }}</span>
   </div>
-  <div class="pub-reference">
-    {{ reference }}
+  <div class="pub-ref">{{ reference | replace: "Ferreira da Silva, R.", '<strong class="me">Ferreira da Silva, R.</strong>' }}</div>
+  <div class="pub-links">
+    {% if entry.doi %}<a class="pub-link" href="{{ doi_url }}" target="_blank" rel="noopener"><i class="ai ai-doi" aria-hidden="true"></i>DOI</a>{% endif %}
+    {% if has_pdf > 0 %}<a class="pub-link" href="{{ pdf_path }}" target="_blank" rel="noopener">{% include icon.html name="file" px="15" %}PDF</a>{% endif %}
+    <details class="pub-bib">
+      <summary class="pub-link">{% include icon.html name="code" px="15" %}BibTeX</summary>
+      <div class="pub-bib-body">
+        <button class="pub-copy" type="button" data-copy>Copy</button>
+        <pre><code>{{ entry.bibtex | strip | escape }}</code></pre>
+      </div>
+    </details>
   </div>
-  <div class="collapse pub-bibtex" id="bib-{{ entry.key }}">
-    {% highlight plain %}
-    {{ entry.bibtex }}
-    {% endhighlight %}
-  </div>
-</div>
+</article>

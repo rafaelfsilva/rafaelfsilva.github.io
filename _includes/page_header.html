@@ -1,0 +1,16 @@
+{%- comment -%}
+Shared header for inner pages.
+Params: eyebrow, title, lede. Put stat tiles or actions in a capture named `page_header_aside` before including.
+{%- endcomment -%}
+<header class="page-header">
+  <div class="container page-header-inner">
+    <div class="page-header-text">
+      {% if include.eyebrow %}<p class="eyebrow">{{ include.eyebrow }}</p>{% endif %}
+      <h1 class="page-title">{{ include.title }}</h1>
+      {% if include.lede %}<p class="page-lede">{{ include.lede }}</p>{% endif %}
+    </div>
+    {% if page_header_aside and page_header_aside != "" %}
+    <div class="page-header-aside">{{ page_header_aside }}</div>
+    {% endif %}
+  </div>
+</header>

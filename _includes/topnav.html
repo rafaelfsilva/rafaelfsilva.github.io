@@ -1,20 +1,32 @@
-<header class="top-nav">
-    <div class="top-nav-inner">
-        <a class="brand" href="/">
-            <span class="brand-avatar" aria-hidden="true">
-                <img src="/assets/images/2022-rafael-ferreira-da-silva-high-resolution.jpg"
-                    alt="Rafael Ferreira da Silva">
-            </span>
-            <span class="brand-first">Rafael</span>
-            <span class="brand-last">Ferreira da Silva</span>
-        </a>
-        <nav class="top-menu">
-            <a href="/" class="top-link{% if page.url == '/' %} is-active{% endif %}">About</a>
-            <a href="/publications/" class="top-link{% if page.url == '/publications/' %} is-active{% endif %}">Publications</a>
-            <a href="/invited-talks/" class="top-link{% if page.url == '/invited-talks/' %} is-active{% endif %}">Invited Talks</a>
-            <a href="/activities/" class="top-link{% if page.url == '/activities/' %} is-active{% endif %}">Activities</a>
-            <a href="/funding/" class="top-link{% if page.url == '/funding/' %} is-active{% endif %}">Funding</a>
-            <a href="/media/" class="top-link{% if page.url == '/media/' %} is-active{% endif %}">Media</a>
-        </nav>
+{%- assign nav = "About|/about/,Publications|/publications/,Talks|/invited-talks/,Service|/activities/,Funding|/funding/,Media|/media/" | split: "," -%}
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Rafael Ferreira da Silva, home">
+      <img class="brand-avatar" src="/assets/images/rafael-avatar.jpg" alt="" width="36" height="36">
+      <span class="brand-name">Rafael Ferreira da Silva</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {%- for item in nav -%}
+      {%- assign parts = item | split: "|" -%}
+      <a class="nav-link" href="{{ parts[1] }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      {%- endfor -%}
+      <a class="nav-link nav-link-mobile-only" href="/files/cv/RafaelFerreiraDaSilva-cv.pdf" target="_blank" rel="noopener">Download CV</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        <span class="theme-icon-light">{% include icon.html name="moon" %}</span>
+        <span class="theme-icon-dark">{% include icon.html name="sun" %}</span>
+      </button>
+      <a class="btn btn-primary btn-sm header-cv" href="/files/cv/RafaelFerreiraDaSilva-cv.pdf" target="_blank" rel="noopener">
+        {% include icon.html name="download" px="16" %}<span>CV</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" data-nav-toggle>
+        <span class="nav-toggle-open">{% include icon.html name="menu" %}</span>
+        <span class="nav-toggle-close">{% include icon.html name="close" %}</span>
+      </button>
     </div>
+  </div>
 </header>

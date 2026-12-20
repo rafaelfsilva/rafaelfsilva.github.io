@@ -1,0 +1,151 @@
+{%- comment -%}
+Full profile (/about/): bio, highlights, research, experience, education, awards.
+Every number is computed at build time.
+{%- endcomment -%}
+{%- include funding_totals.html -%}
+{%- assign me = site.data.rafael -%}
+{%- assign p = me.personal -%}
+
+{%- capture page_header_aside -%}
+<div class="header-actions-row">
+  <a class="btn btn-primary btn-sm" href="/files/cv/RafaelFerreiraDaSilva-cv.pdf" target="_blank" rel="noopener">{% include icon.html name="download" px="16" %}CV</a>
+  <a class="btn btn-ghost btn-sm" href="/files/cv/RafaelFerreiraDaSilva-resume.pdf" target="_blank" rel="noopener">{% include icon.html name="file" px="16" %}Résumé</a>
+</div>
+{%- endcapture -%}
+{% include page_header.html eyebrow="About" title=p.name lede=p.summary %}
+
+<div class="container">
+  <nav class="subnav" aria-label="Profile sections" data-subnav>
+    <a href="#bio">Bio</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#awards">Awards</a>
+  </nav>
+
+  <section class="block split" id="bio" aria-labelledby="bio-title">
+    <div class="split-head">
+      <h2 class="section-title" id="bio-title">{{ p.tagline | default: "Bio" }}</h2>
+    </div>
+    <div class="prose">
+      {% for section in p.about_sections %}
+      <h3 class="prose-title">{{ section.title }}</h3>
+      {% for paragraph in section.paragraphs %}
+      <p>{{ paragraph | replace: "%FUNDING_TOTAL%", funding_total_label | replace: "%FUNDING_COUNT%", funding_count }}</p>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="block" id="highlights" aria-labelledby="highlights-title">
+    <div class="block-head"><h2 class="block-title" id="highlights-title">Leadership highlights</h2></div>
+    <ul class="highlights">
+      {% for h in me.research.leadership_highlights %}
+      <li>{% include icon.html name="check" px="18" class="highlight-check" %}<span>{{ h | replace: "%FUNDING_TOTAL%", funding_total_label | replace: "%FUNDING_COUNT%", funding_count }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="research" aria-labelledby="research-title">
+    <div class="block-head">
+      <h2 class="block-title" id="research-title">Research areas &amp; flagship projects</h2>
+      <p class="block-lede">Distributed systems for science, from HPC and AI workflows to autonomous laboratories and hybrid quantum-classical computing.</p>
+    </div>
+    <ul class="chips" aria-label="Research areas">
+      {% for a in me.research.areas %}<li class="chip">{{ a }}</li>{% endfor %}
+    </ul>
+    <div class="projects">
+      {% for item in me.research_projects %}
+      <a class="project card card-link" href="{{ item.url }}" target="_blank" rel="noopener">
+        <div class="project-head">
+          <img class="project-logo" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy">
+          <h3 class="project-name">{{ item.name }}</h3>
+          {% include icon.html name="external" px="16" class="project-ext" %}
+        </div>
+        <p class="project-metric"><strong>{{ item.count }}</strong> <span>{{ item.metric_label }}</span></p>
+        <p class="project-desc">{{ item.description }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="experience-title">
+    <div class="block-head"><h2 class="block-title" id="experience-title">Experience</h2></div>
+    <ol class="timeline" aria-label="Experience">
+      {% assign groups = me.appointments.current | concat: me.appointments.past %}
+      {% for org in groups %}
+      <li class="tl-item{% if forloop.index <= me.appointments.current.size %} is-current{% endif %}">
+        <div class="tl-org">
+          {% if org.url %}<a href="{{ org.url }}" target="_blank" rel="noopener">{{ org.institution }}</a>{% else %}{{ org.institution }}{% endif %}
+          <span class="tl-org-meta">{% if org.department %}{{ org.department }}{% if org.country %} · {% endif %}{% endif %}{% if org.publisher %}{{ org.publisher }}{% if org.country %} · {% endif %}{% endif %}{{ org.country }}</span>
+        </div>
+        <ul class="tl-roles">
+          {% for pos in org.positions %}
+          <li>
+            <span class="tl-role">{{ pos.title }}{% if pos.division %}<span class="tl-div"> · {{ pos.division }}</span>{% endif %}</span>
+            <span class="tl-period">{{ pos.period | replace: "-", "–" | replace: "present", "Present" }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="block" id="education" aria-labelledby="education-title">
+    <div class="block-head"><h2 class="block-title" id="education-title">Education &amp; memberships</h2></div>
+    <div class="edu-grid">
+      {% for e in me.education %}
+      <div class="card edu-card">
+        <span class="edu-year">{{ e.year }}</span>
+        <span class="edu-degree">{{ e.degree }}</span>
+        <span class="edu-meta">{{ e.institution }}, {{ e.country }}</span>
+      </div>
+      {% endfor %}
+      {% for m in p.memberships %}{% if m.period contains "present" %}
+      <div class="card edu-card">
+        <span class="edu-year">Since {{ m.period | split: "-" | first }}</span>
+        <span class="edu-degree">{{ m.level }}</span>
+        <span class="edu-meta">{% if m.organization == "IEEE" %}Institute of Electrical and Electronics Engineers{% elsif m.organization == "ACM" %}Association for Computing Machinery{% else %}{{ m.organization }}{% endif %}</span>
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="block" id="awards" aria-labelledby="awards-title">
+    <div class="block-head"><h2 class="block-title" id="awards-title">Awards &amp; honors</h2></div>
+    {% assign awards = me.awards | sort: "year" | reverse %}
+    <ul class="awards">
+      {% for a in awards %}
+      <li class="award">
+        <span class="award-year">{{ a.year }}</span>
+        <div>
+          <span class="award-title">{{ a.title }}</span>
+          {% if a.event %}<span class="award-meta">{{ a.event }}</span>{% endif %}
+          {% if a.paper %}<span class="award-meta{% if a.event %} award-paper{% endif %}">{% if a.event %}“{{ a.paper }}”{% else %}{{ a.paper }}{% endif %}</span>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="contact-title">
+    <div class="contact card">
+      <div class="contact-text">
+        <h2 class="block-title" id="contact-title">Contact</h2>
+        <p class="block-lede">Open to research collaborations, invited talks, program committees and strategic partnerships.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:{{ p.contact.email }}">{% include icon.html name="mail" %}{{ p.contact.email }}</a>
+          <a class="btn btn-ghost" href="{{ me.social_media.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" px="16" %}LinkedIn</a>
+        </div>
+      </div>
+      <address class="contact-address">
+        <img class="contact-logo" src="/assets/images/ornl.png" alt="Oak Ridge National Laboratory" width="160" loading="lazy">
+        <span>{{ p.name }}, {{ p.title }}</span>
+        <span>{{ p.office.institution }}</span>
+        <span>{{ p.office.address }}</span>
+      </address>
+    </div>
+  </section>
+</div>
