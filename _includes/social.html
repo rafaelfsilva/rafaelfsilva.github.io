@@ -1,0 +1,9 @@
+{%- assign sm = site.data.rafael.social_media -%}
+<ul class="social{% if include.class %} {{ include.class }}{% endif %}" aria-label="Profiles">
+  <li><a href="{{ sm.google_scholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
+  <li><a href="{{ sm.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{% include icon.html name="linkedin" px="17" %}</a></li>
+  <li><a href="{{ sm.orcid }}" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
+  <li><a href="{{ sm.dblp }}" target="_blank" rel="noopener" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a></li>
+  <li><a href="{{ sm.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{% include icon.html name="github" px="17" %}</a></li>
+  <li><a href="{{ sm.researchgate }}" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a></li>
+</ul>

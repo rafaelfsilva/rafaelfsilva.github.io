@@ -1,238 +1,208 @@
-{% assign cc_count = 0 %}
-{% assign pc_count = 0 %}
-{% for n in site.data.activities_chair %}
-{% for e in n.entries %}
-{% assign cc_count = cc_count | plus: 1 %}
-{% endfor %}
-{% endfor %}
-{% for pc in site.data.activities_pc %}
-{% for e in pc.entries %}
-{% assign pc_count = pc_count | plus: 1 %}
-{% endfor %}
-{% endfor %}
-{% assign bof_sessions = site.data.activities_bof | sort: 'date' | reverse %}
-{% assign bof_count = bof_sessions | size %}
-{% assign bof_led = bof_sessions | where: 'role', 'Lead Organizer' | size %}
-{% assign bof_series = bof_sessions | map: 'series' | uniq | join: ', ' %}
-{% assign build_ts = site.time | date: '%s' | plus: 0 %}
+{%- include activity_counts.html -%}
+{%- assign build_ts = site.time | date: '%s' | plus: 0 -%}
 
-<section class="page-section" data-id="activities">
+{%- capture page_header_aside -%}
+<dl class="mini-stats">
+  <div><dt>Chair roles</dt><dd>{{ cc_count }}</dd></div>
+  <div><dt>Program committees</dt><dd>{{ pc_count }}</dd></div>
+  <div><dt>BoF sessions</dt><dd>{{ bof_count }}</dd></div>
+</dl>
+{%- endcapture -%}
+{% include page_header.html eyebrow="Service" title="Professional activities" lede="Leadership and service across the scientific community: journals, conferences, funding agencies and governance." %}
 
-    <div class="section-inner">
+<div class="container">
+  <nav class="subnav" aria-label="Activities sections" data-subnav>
+    <a href="#activities-steering">Steering committees</a>
+    <a href="#activities-editor">Journal editor</a>
+    <a href="#activities-advisory">Advisory boards</a>
+    <a href="#activities-chair">Chair roles</a>
+    <a href="#activities-bof">BoF sessions</a>
+    <a href="#activities-pc">Program committees</a>
+    <a href="#activities-funding">Funding reviewer</a>
+    <a href="#activities-journals">Journal reviewer</a>
+    <a href="#activities-associations">Associations</a>
+  </nav>
 
-        <div class="section-title-block">
-            <div class="section-title-wrapper">
-                <h2 class="section-title">Professional Activities</h2>
-                <h5 class="section-description">Scientific Community Leadership & Service</h5>
-            </div>
-        </div>
-
-        <nav class="activities-submenu" aria-label="Activities sections">
-            <a href="#activities-editor">Journals Editor</a>
-            <a href="#activities-chair">Chair Roles</a>
-            <a href="#activities-bof">BoF Sessions</a>
-            <a href="#activities-pc">Program Committees</a>
-            <a href="#activities-funding">Funding Reviewer</a>
-            <a href="#activities-advisory">Advisory Boards</a>
-            <a href="#activities-steering">Steering Committees</a>
-            <a href="#activities-associations">Associations</a>
-        </nav>
-
-        <div class="activities-grid">
-            <section class="activity-section" id="activities-editor">
-                <div class="activity-header">
-                    <h3>Journals Editor</h3>
-                    <p class="activity-kicker">Editorial leadership across top-tier venues.</p>
-                </div>
-                <div class="activity-list">
-                    {% for n in site.data.activities_editor %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.acronym }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">{{ n.role }}</div>
-                            <div class="activity-subtitle">
-                                <a href="{{ n.link }}" target="_blank">{{ n.journal }}</a>
-                            </div>
-                            <div class="activity-meta">
-                                {% for e in n.entries %}
-                                <span class="activity-year">{{ e.year }}</span> {{ e.role }}<br />
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-chair">
-                <div class="activity-header">
-                    <h3>Chair Roles in Conferences</h3>
-                    <p class="activity-kicker">Served in chair roles in {{ cc_count }} conferences.</p>
-                </div>
-                <div class="activity-list">
-                    {% assign chair = site.data.activities_chair %}
-                    {% for n in chair %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.series }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">{{ n.conference }}</div>
-                            <div class="activity-meta">
-                                {% for e in n.entries %}
-                                <span class="activity-year">{{ e.year }}</span> {{ e.role }} — <a href="{{ e.link }}"
-                                    target="_blank">{{ e.edition }} {{ n.series }}</a>, {{ e.location }}<br />
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-bof">
-                <div class="activity-header">
-                    <h3>Birds of a Feather Sessions</h3>
-                    <p class="activity-kicker">Organized {{ bof_count }} community sessions at {{ bof_series }}, {{ bof_led }} as lead organizer.</p>
-                </div>
-                <div class="activity-list">
-                    {% for n in bof_sessions %}
-                    {% assign session_ts = n.date | date: '%s' | plus: 0 %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.series }} {{ n.year }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">
-                                <a href="{{ n.link }}" target="_blank">{{ n.title }}</a>
-                                {% if session_ts > build_ts %}<span class="activity-badge">Upcoming</span>{% endif %}
-                            </div>
-                            <div class="activity-venue">{{ n.conference }} · {{ n.community }}</div>
-                            <div class="activity-meta">
-                                <span class="activity-year">{{ n.role }}</span> — {{ n.date | date: "%b %-d, %Y" }}, {{ n.location }}{% if n.program %} · <a href="{{ n.program }}" target="_blank">Program</a>{% endif %}
-                                {% if n.co_organizers %}<br />with {{ n.co_organizers | join: ', ' }}{% endif %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-pc">
-                <div class="activity-header">
-                    <h3>Program Committees Member</h3>
-                    <p class="activity-kicker">Served as PC member in {{ pc_count }} conferences.</p>
-                </div>
-                <div class="activity-list">
-                    {% assign pc = site.data.activities_pc %}
-                    {% for n in pc %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.series }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">{{ n.conference }}</div>
-                            <div class="activity-meta">
-                                {% for e in n.entries %}
-                                <span class="activity-year">{{ e.year }}</span> <a href="{{ e.link }}"
-                                    target="_blank">{{ e.edition }} {{ n.series }}</a>, {{ e.location }}<br />
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-funding">
-                <div class="activity-header">
-                    <h3>Funding Agencies Reviewer</h3>
-                    <p class="activity-kicker">Peer review support for national and international agencies.</p>
-                </div>
-                <div class="activity-list">
-                    {% assign funding = site.data.activities_funding %}
-                    {% for n in funding %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.acronym }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">{{ n.agency }}</div>
-                            <div class="activity-meta">
-                                {% for e in n.entries %}
-                                <span class="activity-year">{{ e.year }}</span> {{ e.description }}<br />
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-advisory">
-                <div class="activity-header">
-                    <h3>Advisory Boards</h3>
-                    <p class="activity-kicker">Strategic guidance for journals and projects.</p>
-                </div>
-                <div class="activity-list">
-                    {% for n in site.data.rafael.professional_activities.advisory_boards %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.type }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">
-                                <a href="{{ n.url }}" target="_blank">{{ n.name }}</a>
-                            </div>
-                            <div class="activity-meta">
-                                <span class="activity-year">{{ n.period }}</span>{% if n.note %} · {{ n.note }}{% endif %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-steering">
-                <div class="activity-header">
-                    <h3>Steering Committees</h3>
-                    <p class="activity-kicker">Long-term governance and strategic oversight.</p>
-                </div>
-                <div class="activity-list">
-                    {% for n in site.data.activities_sc %}
-                    <div class="activity-item">
-                        <div class="activity-tag">{{ n.year }}</div>
-                        <div class="activity-body">
-                            <div class="activity-title">{{ n.role }}</div>
-                            <div class="activity-subtitle">
-                                <a href="{{ n.link }}" target="_blank">{{ n.conference }}</a>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="activity-section" id="activities-associations">
-                <div class="activity-header">
-                    <h3>Professional Associations</h3>
-                    <p class="activity-kicker">Senior membership recognitions.</p>
-                </div>
-                <div class="activity-list">
-                    <div class="activity-item">
-                        <div class="activity-tag">IEEE</div>
-                        <div class="activity-body">
-                            <div class="activity-title">Institute of Electrical and Electronics Engineers</div>
-                            <div class="activity-meta">
-                                <span class="activity-year">2022–present</span> Senior Member<br />
-                                <span class="activity-year">2017–2022</span> Member<br />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-tag">ACM</div>
-                        <div class="activity-body">
-                            <div class="activity-title">Association for Computing Machinery</div>
-                            <div class="activity-meta">
-                                <span class="activity-year">2023–present</span> Senior Member<br />
-                                <span class="activity-year">2018–2023</span> Member<br />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-        
-        {% include footer.html %}
+  <section class="block" id="activities-steering">
+    <div class="block-head">
+      <h2 class="block-title">Steering committees</h2>
+      <p class="block-lede">Long-term governance and strategic oversight.</p>
     </div>
-</section>
+    <ul class="entries">
+      {% for n in site.data.rafael.professional_activities.steering_committees %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.period | replace: "-", "–" | replace: "present", "Present" }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{{ n.role }}</div>
+          <div class="entry-sub">{% if n.url %}<a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.organization }}</a>{% else %}{{ n.organization }}{% endif %}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-editor">
+    <div class="block-head">
+      <h2 class="block-title">Journal editor</h2>
+      <p class="block-lede">Editorial leadership across top-tier venues.</p>
+    </div>
+    <ul class="entries">
+      {% for n in site.data.activities_editor %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.acronym }}</span>
+        <div class="entry-body">
+          <div class="entry-title"><a href="{{ n.link }}" target="_blank" rel="noopener">{{ n.journal }}</a></div>
+          <ul class="entry-years">
+            {% for e in n.entries %}<li><span class="yr">{{ e.year }}</span>{{ e.role }}</li>{% endfor %}
+          </ul>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-advisory">
+    <div class="block-head">
+      <h2 class="block-title">Advisory boards</h2>
+      <p class="block-lede">Strategic guidance for journals and projects.</p>
+    </div>
+    <ul class="entries">
+      {% for n in site.data.rafael.professional_activities.advisory_boards %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.type }}</span>
+        <div class="entry-body">
+          <div class="entry-title"><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.name }}</a></div>
+          <div class="entry-sub">{{ n.period | replace: "-", "–" | replace: "present", "Present" }}{% if n.note %} · {{ n.note }}{% endif %}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-chair">
+    <div class="block-head">
+      <h2 class="block-title">Chair roles in conferences</h2>
+      <p class="block-lede">{{ cc_count }} chair roles across {{ site.data.activities_chair | size }} conference series.</p>
+    </div>
+    <ul class="entries">
+      {% for n in site.data.activities_chair %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.series }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{{ n.conference }}</div>
+          <ul class="entry-years">
+            {% for e in n.entries %}
+            <li><span class="yr">{{ e.year }}</span>{{ e.role }} · {% if e.link %}<a href="{{ e.link }}" target="_blank" rel="noopener">{{ e.edition }} {{ n.series }}</a>{% else %}{{ e.edition }} {{ n.series }}{% endif %}, {{ e.location }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-bof">
+    <div class="block-head">
+      <h2 class="block-title">Birds-of-a-Feather sessions</h2>
+      <p class="block-lede">Organized {{ bof_count }} community sessions at {{ bof_series }}, {{ bof_led }} as lead organizer.</p>
+    </div>
+    <ul class="entries">
+      {% for n in bof_sessions %}
+      {% assign session_ts = n.date | date: '%s' | plus: 0 %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.series }} {{ n.year }}</span>
+        <div class="entry-body">
+          <div class="entry-title">
+            <a href="{{ n.link }}" target="_blank" rel="noopener">{{ n.title }}</a>
+            {% if session_ts > build_ts %}<span class="badge badge-accent">Upcoming</span>{% endif %}
+          </div>
+          <div class="entry-sub">{{ n.conference }} · {{ n.community }}</div>
+          <div class="entry-sub">
+            <strong>{{ n.role }}</strong> · {{ n.date | date: "%b %-d, %Y" }}, {{ n.location }}{% if n.program %} · <a href="{{ n.program }}" target="_blank" rel="noopener">Program</a>{% endif %}
+            {% if n.co_organizers %}<br>with {{ n.co_organizers | join: ', ' }}{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-pc">
+    <div class="block-head">
+      <h2 class="block-title">Program committee member</h2>
+      <p class="block-lede">{{ pc_count }} program committees across {{ site.data.activities_pc | size }} conference series.</p>
+    </div>
+    <ul class="entries entries-compact">
+      {% for n in site.data.activities_pc %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.series }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{{ n.conference }}</div>
+          <div class="year-pills">
+            {% for e in n.entries %}{% if e.link %}<a class="year-pill" href="{{ e.link }}" target="_blank" rel="noopener" title="{{ e.edition }} {{ n.series }}, {{ e.location }}">{{ e.year }}</a>{% else %}<span class="year-pill" title="{{ e.edition }} {{ n.series }}, {{ e.location }}">{{ e.year }}</span>{% endif %}{% endfor %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-funding">
+    <div class="block-head">
+      <h2 class="block-title">Funding agency reviewer</h2>
+      <p class="block-lede">Peer review for {{ funding_agency_count }} national and international agencies.</p>
+    </div>
+    <ul class="entries">
+      {% for n in site.data.activities_funding %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.acronym }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if n.link %}<a href="{{ n.link }}" target="_blank" rel="noopener">{{ n.agency }}</a>{% else %}{{ n.agency }}{% endif %}</div>
+          <ul class="entry-years">
+            {% for e in n.entries %}<li><span class="yr">{{ e.year }}</span>{{ e.description }}</li>{% endfor %}
+          </ul>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-journals">
+    <div class="block-head">
+      <h2 class="block-title">Journal reviewer</h2>
+      <p class="block-lede">Reviewer for {{ journal_review_count }} journals.</p>
+    </div>
+    <ul class="entries entries-compact">
+      {% for n in site.data.activities_journal %}
+      <li class="entry">
+        <span class="entry-tag">{{ n.acronym }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if n.link %}<a href="{{ n.link }}" target="_blank" rel="noopener">{{ n.journal }}</a>{% else %}{{ n.journal }}{% endif %}</div>
+          <div class="entry-sub">{{ n.year }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="activities-associations">
+    <div class="block-head">
+      <h2 class="block-title">Professional associations</h2>
+      <p class="block-lede">Senior membership recognitions.</p>
+    </div>
+    <ul class="entries">
+      {% assign orgs = site.data.rafael.personal.memberships | map: "organization" | uniq %}
+      {% for org in orgs %}
+      <li class="entry">
+        <span class="entry-tag">{{ org }}</span>
+        <div class="entry-body">
+          <div class="entry-title">{% if org == "IEEE" %}Institute of Electrical and Electronics Engineers{% elsif org == "ACM" %}Association for Computing Machinery{% else %}{{ org }}{% endif %}</div>
+          <ul class="entry-years">
+            {% for m in site.data.rafael.personal.memberships %}{% if m.organization == org %}<li><span class="yr">{{ m.period | replace: "-", "–" | replace: "present", "Present" }}</span>{{ m.level }}</li>{% endif %}{% endfor %}
+          </ul>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>

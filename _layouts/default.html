@@ -1,50 +1,28 @@
-<!DOCTYPE HTML>
-<html lang="en" class="no-js">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    {% include head.html %}
+  {% include head.html %}
 </head>
+<body class="{% if page.url == '/' %}is-home{% else %}is-inner{% endif %}">
+  {% include topnav.html %}
 
-<body class="layout-pages">
-    <!-- Loading animation -->
-    <div class="preloader">
-        <div class="preloader-animation">
-            <div class="dot1"></div>
-            <div class="dot2"></div>
-        </div>
-    </div>
-    <!-- /Loading animation -->
+  <main id="main" class="site-main">
+    {{ content }}
+  </main>
 
-    {% include topnav.html %}
+  {% include footer.html %}
 
-    <div id="page" class="page">
-        <main class="page-content">
-            {{ content }}
-        </main>
-    </div>
+  <a class="to-top" href="#main" aria-label="Back to top" data-to-top>{% include icon.html name="arrow-up" %}</a>
 
-    <script src="/assets/js/bootstrap.min.js"></script>
-    <script src="/assets/js/imagesloaded.pkgd.min.js"></script>
-    <script src="/assets/js/validator.js"></script>
-    <script src="/assets/js/jquery.shuffle.min.js"></script>
-    <script src="/assets/js/masonry.pkgd.min.js"></script>
-    <script src="/assets/js/owl.carousel.min.js"></script>
-    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
-    <script src="/assets/js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="/assets/js/tilt.jquery.min.js"></script>
-    <script src="/assets/js/jquery.hoverdir.js"></script>
-    <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/site.js?v={{ site.time | date: '%s' }}" defer></script>
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDY4Q5NSK3"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-SDY4Q5NSK3');
-    </script>
-
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDY4Q5NSK3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-SDY4Q5NSK3');
+  </script>
 </body>
-
 </html>

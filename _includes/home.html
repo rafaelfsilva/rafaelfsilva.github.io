@@ -1,0 +1,103 @@
+{%- comment -%}
+Landing page: short on purpose. Hero with four linked numbers, then one compact grid:
+the flagship projects (from research_projects), the latest award, talk and press story, and contact.
+The full profile (bio, experience, awards, projects) lives on /about/. Every number is computed at build time.
+{%- endcomment -%}
+{%- include funding_totals.html -%}
+{%- assign me = site.data.rafael -%}
+{%- assign p = me.personal -%}
+{%- assign talk_count = 0 -%}
+{%- for y in me.invited_talks -%}{%- assign talk_count = talk_count | plus: y.entries.size -%}{%- endfor -%}
+
+<section class="hero hero-night" aria-labelledby="hero-name" data-hero>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-text reveal">
+      <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>{{ p.office.institution }}</p>
+      <h1 class="hero-name" id="hero-name">Rafael <span class="grad-text">Ferreira da Silva</span></h1>
+      <p class="hero-role">
+        {%- for t in p.titles_full -%}
+        <span>{{ t.title }}{% if t.interim %} (interim){% endif %}</span>
+        {%- endfor -%}
+      </p>
+      <p class="hero-intro">{{ p.summary }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/files/cv/RafaelFerreiraDaSilva-cv.pdf" target="_blank" rel="noopener">{% include icon.html name="download" %}Download CV</a>
+        <a class="btn btn-ghost" href="/files/cv/RafaelFerreiraDaSilva-resume.pdf" target="_blank" rel="noopener">{% include icon.html name="file" %}Résumé</a>
+        <a class="btn btn-ghost" href="mailto:{{ p.contact.email }}">{% include icon.html name="mail" %}Email</a>
+      </div>
+      {% include social.html class="social-hero" %}
+    </div>
+
+    <figure class="hero-photo reveal">
+      <img src="/assets/images/rafael-portrait.jpg" alt="Portrait of {{ p.name }}" width="900" height="900" fetchpriority="high">
+      {% if p.now %}
+      <figcaption class="hero-badge"><span class="hero-badge-label">Now</span><span>{{ p.now }}</span></figcaption>
+      {% endif %}
+    </figure>
+  </div>
+
+  <div class="container">
+    <nav class="stats reveal" aria-label="At a glance">
+      <a class="stat" href="/publications/"><span class="stat-label">Publications</span><span class="stat-value">{% bibliography_count -f references %}</span><span class="stat-note">Browse papers {% include icon.html name="arrow-right" px="13" %}</span></a>
+      <a class="stat" href="{{ me.social_media.google_scholar }}" target="_blank" rel="noopener"><span class="stat-label">Citations</span><span class="stat-value">{% include num.html n=site.data.scholar_metrics.citations %}</span><span class="stat-note">h-index {{ site.data.scholar_metrics.h_index }} · Scholar {% include icon.html name="arrow-right" px="13" %}</span></a>
+      <a class="stat" href="/funding/"><span class="stat-label">Funding secured</span><span class="stat-value">${{ funding_total_millions }}M</span><span class="stat-note">{{ funding_count }} awards {% include icon.html name="arrow-right" px="13" %}</span></a>
+      <a class="stat" href="/invited-talks/"><span class="stat-label">Invited talks</span><span class="stat-value">{{ talk_count }}</span><span class="stat-note">Keynotes &amp; panels {% include icon.html name="arrow-right" px="13" %}</span></a>
+    </nav>
+  </div>
+</section>
+
+{%- comment -%} "Latest" shows the first entry of each list in _data/rafael.yml: keep newest first. {%- endcomment -%}
+{%- assign latest_award = me.awards.first -%}
+{%- assign latest_talk = me.invited_talks.first.entries.first -%}
+{%- assign latest_press = me.media.first -%}
+{%- assign talk_has_link = false -%}{%- if latest_talk.link and latest_talk.link != "" -%}{%- assign talk_has_link = true -%}{%- endif -%}
+<section class="section section-bento" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head section-head-row reveal">
+      <h2 class="section-title" id="work-title">Flagship projects</h2>
+      <a class="link-more" href="/about/">Full profile {% include icon.html name="arrow-right" px="16" %}</a>
+    </div>
+    <div class="bento">
+      {% for item in me.research_projects %}
+      <a class="bento-project card card-link reveal" href="{{ item.url }}" target="_blank" rel="noopener">
+        <span class="bento-project-head">
+          <img class="project-logo" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy">
+          <span class="bento-project-name">{{ item.name }}</span>
+          {% include icon.html name="external" px="16" class="project-ext" %}
+        </span>
+        <span class="bento-metric"><strong>{{ item.count }}</strong><span>{{ item.metric_label }}</span></span>
+        <span class="bento-desc">{{ item.description }}</span>
+      </a>
+      {% endfor %}
+
+      <div class="bento-latest card reveal" aria-labelledby="latest-title">
+        <h3 class="bento-label" id="latest-title">Latest</h3>
+        <ul class="news-list">
+          <li><a href="/about/#awards">
+            <span class="news-icon">{% include icon.html name="award" px="18" %}</span>
+            <span class="news-body"><span class="news-kicker">Award · {{ latest_award.year }}</span><span class="news-title">{{ latest_award.title }}</span><span class="news-meta">{{ latest_award.event | default: latest_award.paper }}</span></span>
+          </a></li>
+          <li><a href="{% if talk_has_link %}{{ latest_talk.link }}{% else %}/invited-talks/{% endif %}"{% if talk_has_link %} target="_blank" rel="noopener"{% endif %}>
+            <span class="news-icon">{% include icon.html name="mic" px="18" %}</span>
+            <span class="news-body"><span class="news-kicker">Talk · {{ me.invited_talks.first.year }}</span><span class="news-title">{{ latest_talk.title }}</span><span class="news-meta">{{ latest_talk.event }}</span></span>
+          </a></li>
+          <li><a href="{{ latest_press.link }}" target="_blank" rel="noopener">
+            <span class="news-icon">{% include icon.html name="newspaper" px="18" %}</span>
+            <span class="news-body"><span class="news-kicker">In the news · {{ latest_press.date }}</span><span class="news-title">{{ latest_press.title }}</span><span class="news-meta">{{ latest_press.venue }}</span></span>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="bento-contact reveal" aria-labelledby="contact-title">
+        <a class="bento-contact-email" href="mailto:{{ p.contact.email }}">{% include icon.html name="mail" px="16" %}{{ p.contact.email }}</a>
+        <h3 class="bento-contact-title" id="contact-title">Let's work together</h3>
+        <p class="bento-contact-text">Open to research collaborations, invited talks and strategic partnerships.</p>
+        <div class="bento-contact-actions">
+          <a class="btn btn-primary" href="mailto:{{ p.contact.email }}">{% include icon.html name="mail" %}Email me</a>
+          <a class="btn btn-ghost" href="/files/cv/RafaelFerreiraDaSilva-cv.pdf" target="_blank" rel="noopener">{% include icon.html name="download" %}CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

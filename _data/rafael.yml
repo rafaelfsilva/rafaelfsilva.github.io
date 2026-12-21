@@ -45,6 +45,14 @@ personal:
       organization: Federal Aviation Administration
       date: November 2020
 
+  # Website only:
+  #   summary -> the one or two sentences under your name on the landing page
+  #   now     -> the "Now" badge on the landing-page photo
+  #   tagline -> heading of the About page bio; <em>...</em> is set in the accent color
+  summary: I lead Data and AI Systems research at Oak Ridge National Laboratory, building the workflows, data systems and AI infrastructure that power autonomous science at scale.
+  now: Co-PI, ModCon · DOE Genesis Mission
+  tagline: Building the systems behind <em>AI-driven science</em>
+
   # About page content sections
   #
   # Tokens available in intro / about_sections / leadership_highlights, resolved at
@@ -445,10 +453,12 @@ professional_activities:
     - organization: IEEE Technical Community on High Performance Computing (TCHPC)
       role: Vice-Chair
       period: 2025-present
+      url: https://tc.computer.org/tchpc/
 
     - organization: IEEE eScience Conference
       role: Vice-Chair
       period: 2023-present
+      url: http://www.escience-conference.org/about/#steering-committee
 
     - organization: ACM/IEEE-CS George Michael Memorial HPC Fellowships
       role: Committee Member
@@ -834,6 +844,8 @@ awards:
 # ==============================================================================
 # MEDIA COVERAGE
 # ==============================================================================
+# image: prefer a local copy in /assets/images/news/ (HPCwire and some others block hotlinking).
+# image_fit (optional): contain -> logos/diagrams shown whole on white; top -> keep a face in frame.
 media:
   - title: "ORNL researchers showcase AI-driven science at national expo"
     venue: ORNL News
@@ -869,8 +881,7 @@ media:
     venue: HPCwire
     date: August 2024
     link: https://www.hpcwire.com/off-the-wire/ornl-study-seeks-to-unite-hpc-and-quantum-computing-for-science/
-    image: https://www.hpcwire.com/wp-content/uploads/2024/08/BeckOralSilvaMain_0-600x480.jpg
-
+    image: /assets/images/news/quantum-hpc-2024.jpg
   - title: Study seeks to unite high-performance computing, quantum computing for science
     venue: Tech Xplore
     date: August 2024
@@ -917,8 +928,8 @@ media:
     venue: HPCwire
     date: July 2023
     link: https://www.hpcwire.com/off-the-wire/exaworks-provides-access-to-community-sustained-hardened-and-tested-components-to-create-award-winning-hpc-workflows/
-    image: https://www.hpcwire.com/wp-content/uploads/2023/07/exaworks_figure1.png
-
+    image: /assets/images/news/insidehpc-exaworks.png
+    image_fit: contain
   - title: "ExaWorks: Tested Component for HPC Workflows"
     venue: insideHPC
     date: July 2023
@@ -929,20 +940,21 @@ media:
     venue: HPCwire
     date: April 2023
     link: https://www.hpcwire.com/off-the-wire/doe-ascr-selects-seed-collaborations-for-software-sustainability/
-    image: https://www.hpcwire.com/wp-content/uploads/2022/12/doe-new-600x254.png
-
+    image: /assets/images/news/doe-office-of-science-logo.jpg
+    image_fit: contain
   - title: DOE/ASCR Picks 3 National Labs for HPC and Post-Exascale Software Sustainability
     venue: insideHPC
     date: April 2023
     link: https://insidehpc.com/2023/04/doe-ascr-picks-3-national-labs-for-hpc-and-post-exascale-software-sustainability/
     image: /assets/images/news/doe-office-of-science-logo.jpg
+    image_fit: contain
 
   - title: "HPC Career Notes: August 2022 Edition"
     venue: HPCwire
     date: August 2022
     link: https://www.hpcwire.com/2022/08/05/hpc-career-notes-august-2022-edition/
-    image: https://www.hpcwire.com/wp-content/uploads/2022/07/ORNL-Da-Silva-300x169.jpg
-
+    image: /assets/images/news/rafael-2022.jpg
+    image_fit: top
   - title: "Pioneering Frontier: Automating Exascale"
     venue: OLCF News
     date: July 2022
@@ -953,13 +965,14 @@ media:
     venue: HPCwire
     date: July 2022
     link: https://www.hpcwire.com/off-the-wire/ornls-rafael-ferreira-da-silva-elevated-to-ieee-senior-member/
-    image: https://www.hpcwire.com/wp-content/uploads/2022/07/ORNL-Da-Silva.jpg
-
+    image: /assets/images/news/rafael-2022.jpg
+    image_fit: top
   - title: "ORNL's Rafael Ferreira da Silva Elevated to IEEE Senior Member"
     venue: insideHPC
     date: July 2022
     link: https://insidehpc.com/2022/07/ornls-rafael-ferreira-da-silva-elevated-to-ieee-senior-member/
     image: /assets/images/news/oak-ridge-logo.png
+    image_fit: contain
 
   - title: Rafael Ferreira da Silva Elevated to IEEE Senior Member
     venue: OLCF News
@@ -971,20 +984,19 @@ media:
     venue: HPCwire
     date: June 2022
     link: https://www.hpcwire.com/2022/06/08/at-isc-the-green500-witnesses-a-new-frontier-in-efficient-computing/
-    image: https://www.hpcwire.com/wp-content/uploads/2022/06/isc-header-2.fw_-675x380.png
-
+    image: /assets/images/news/frontier-2022.png
   - title: ORNL and UChicago Launch Workflows Community Platform
     venue: insideHPC
     date: March 2022
     link: https://insidehpc.com/2022/03/ornl-and-uchicago-launch-workflows-community-platform/
-    image: https://www.hpcwire.com/wp-content/uploads/2022/03/Workflows-Community-Initiative_logo.png
-
+    image: /assets/images/wci.png
+    image_fit: contain
   - title: ORNL and UChicago Lead the Launch of Unique Workflows Community Platform
     venue: HPCwire
     date: March 2022
     link: https://www.hpcwire.com/off-the-wire/ornl-and-uchicago-lead-the-launch-of-unique-workflows-community-platform/
-    image: https://www.hpcwire.com/wp-content/uploads/2022/03/Workflows-Community-Initiative_logo.png
-
+    image: /assets/images/wci.png
+    image_fit: contain
   - title: International Volunteer Team of Researchers Launch Groundbreaking Workflows Community Platform
     venue: OLCF News
     date: March 2022
@@ -1001,8 +1013,8 @@ media:
     venue: HPCwire
     date: June 2021
     link: https://www.hpcwire.com/2021/06/07/whats-new-in-hpc-research-juwels-meep-wrench-more/
-    image: https://www.hpcwire.com/wp-content/uploads/2021/06/millions-of-atoms-675x380.png
-
+    image: /assets/images/news/wrench.png
+    image_fit: contain
   - title: "ISI Researchers to 'Model the World' with New DARPA Award"
     venue: USC Viterbi News
     date: March 2018
@@ -1032,3 +1044,4 @@ media:
     date: September 2016
     link: https://www.hawaii.edu/news/2016/09/28/uh-manoa-professor-casanova-receives-499000-nsf-grant/
     image: https://www.hawaii.edu/news/wp-content/uploads/2017/08/seal-name@2x.png
+    image_fit: contain

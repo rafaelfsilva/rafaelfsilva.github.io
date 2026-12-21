@@ -1,39 +1,49 @@
-<title>{% if page.title %} {{ page.title }} - {% endif %}{{ site.title }}</title>
-
 <meta charset="UTF-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<meta name="description" content="{{ site.description }}" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#141018" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141018" media="(prefers-color-scheme: dark)" />
+
+{%- comment -%} Title, description, canonical URL, Open Graph, Twitter and JSON-LD come from jekyll-seo-tag. {%- endcomment -%}
+{% seo %}
+{% feed_meta %}
+
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/academicons/css/academicons.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
 
-<link rel="stylesheet" href="/assets/css/bootstrap.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/normalize.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/animate.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/transition-animations.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/jquery.mCustomScrollbar.min.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/owl.carousel.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-<link rel="stylesheet" href="/assets/css/academicons/css/academicons.min.css" />
-
-<meta property="og:description" content="{{ site.description }}" />
-<meta property="og:url" content="{{ site.url }}" />
-<meta property="og:site_name" content="{{ site.title }}" />
-<meta property="og:type" content="website" />
-<meta name="twitter:title" content="{{ site.title }}" />
-<meta name="twitter:description" content="{{ site.description }}" />
-<link rel="alternate" type="application/rss+xml" href="{{ site.url }}" />
-{% seo %}
-
-<link rel="canonical" href="{{ site.url }}" />
-
-<!-- icons -->
 <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<script src="/assets/js/jquery-2.1.3.min.js"></script>
-<script src="/assets/js/modernizr.custom.js"></script>
+{%- if page.url == '/' %}
+{%- assign p = site.data.rafael.personal -%}
+{%- assign sm = site.data.rafael.social_media -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ p.name | jsonify }},
+  "honorificSuffix": {{ p.title | jsonify }},
+  "jobTitle": {{ p.titles_full | map: "title" | join: ", " | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "email": {{ p.contact.email | prepend: "mailto:" | jsonify }},
+  "image": {{ "/assets/images/rafael-portrait.jpg" | absolute_url | jsonify }},
+  "worksFor": { "@type": "Organization", "name": {{ p.office.institution | jsonify }}, "url": "https://www.ornl.gov" },
+  "alumniOf": [{% for e in site.data.rafael.education %}{ "@type": "CollegeOrUniversity", "name": {{ e.institution | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "knowsAbout": {{ site.data.rafael.research.areas | jsonify }},
+  "sameAs": [{{ sm.linkedin | jsonify }}, {{ sm.google_scholar | jsonify }}, {{ sm.orcid | jsonify }}, {{ sm.dblp | jsonify }}, {{ sm.github | jsonify }}, {{ sm.researchgate | jsonify }}]
+}
+</script>
+{%- endif %}

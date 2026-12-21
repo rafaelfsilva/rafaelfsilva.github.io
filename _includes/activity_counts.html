@@ -1,0 +1,18 @@
+{%- comment -%}
+Service counts computed from the activities data files. Never hardcode these numbers.
+Exposes: cc_count, pc_count, editor_count, steering_count, bof_count, bof_led, bof_series,
+         funding_agency_count, journal_review_count
+{%- endcomment -%}
+{%- assign cc_count = 0 -%}
+{%- for n in site.data.activities_chair -%}{%- assign cc_count = cc_count | plus: n.entries.size -%}{%- endfor -%}
+{%- assign pc_count = 0 -%}
+{%- for n in site.data.activities_pc -%}{%- assign pc_count = pc_count | plus: n.entries.size -%}{%- endfor -%}
+{%- assign editor_count = 0 -%}
+{%- for n in site.data.activities_editor -%}{%- assign editor_count = editor_count | plus: n.entries.size -%}{%- endfor -%}
+{%- assign steering_count = site.data.rafael.professional_activities.steering_committees | size -%}
+{%- assign bof_sessions = site.data.activities_bof | sort: 'date' | reverse -%}
+{%- assign bof_count = bof_sessions | size -%}
+{%- assign bof_led = bof_sessions | where: 'role', 'Lead Organizer' | size -%}
+{%- assign bof_series = bof_sessions | map: 'series' | uniq | join: ', ' -%}
+{%- assign funding_agency_count = site.data.activities_funding | size -%}
+{%- assign journal_review_count = site.data.activities_journal | size -%}

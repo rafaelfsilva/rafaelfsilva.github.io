@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="page-header">
+    <div class="container container-narrow">
+      <p class="eyebrow"><a href="/">News</a> · {{ page.date | date: "%B %-d, %Y" }}</p>
+      <h1 class="page-title post-title">{{ page.title }}</h1>
+      {% if page.categories.size > 0 %}
+      <ul class="chips">{% for c in page.categories %}<li class="chip">{{ c }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </header>
+  <div class="container container-narrow">
+    {% if page.image %}<img class="post-image" src="{{ page.image }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+    <div class="prose post-body">
+      {{ content }}
+    </div>
+  </div>
+</article>

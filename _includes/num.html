@@ -1,0 +1,3 @@
+{%- comment -%}Formats an integer with a thousands separator: {% include num.html n=6146 %} -> 6,146{%- endcomment -%}
+{%- assign num_n = include.n | plus: 0 -%}
+{%- if num_n >= 1000 -%}{{ num_n | divided_by: 1000 }},{{ num_n | modulo: 1000 | plus: 1000 | append: "" | slice: 1, 3 }}{%- else -%}{{ num_n }}{%- endif -%}
