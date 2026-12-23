@@ -542,6 +542,7 @@ invited_talks:
         event: VAST Data for Breakfast at SC26, Panelist
         location: Chicago, IL, USA
         link: https://events.vastdata.com/joinusforbreakfastatsc26
+        video: https://youtu.be/lyFgnjgCCpE?si=tf5MYZXm9YqcbqUI
 
       - title: "Python as the Connective Tissue of the Genesis Mission: From exascale workflows to federated scientific agents"
         event: High Performance Python for Science at Scale (HPPSS)
@@ -847,6 +848,12 @@ awards:
 # image: prefer a local copy in /assets/images/news/ (HPCwire and some others block hotlinking).
 # image_fit (optional): contain -> logos/diagrams shown whole on white; top -> keep a face in frame.
 media:
+  - title: When AI Agents Become the New Users of Supercomputers
+    venue: VAST Data
+    date: December 2026
+    link: https://www.vastdata.com/blog/when-ai-agents-become-the-new-users-of-supercomputers
+    image: https://cdn.prod.website-files.com/6a884fccb3a4a0ea8daf7b6f/6b22eee496f66cbcc523c98c_CR-17767_BFI_SC26%20Breakfast%20recap_VAST-Data.webp
+
   - title: "ORNL researchers showcase AI-driven science at national expo"
     venue: ORNL News
     date: June 2026
@@ -882,6 +889,7 @@ media:
     date: August 2024
     link: https://www.hpcwire.com/off-the-wire/ornl-study-seeks-to-unite-hpc-and-quantum-computing-for-science/
     image: /assets/images/news/quantum-hpc-2024.jpg
+
   - title: Study seeks to unite high-performance computing, quantum computing for science
     venue: Tech Xplore
     date: August 2024
